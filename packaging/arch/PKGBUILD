@@ -1,0 +1,32 @@
+# Maintainer: nava <nava@noreply.com>
+#
+# galaxyapps-downloader: command-line downloader for APKs served by Samsung Galaxy Store.
+#
+# Builds from the local source tree:
+#   cd packaging/arch && makepkg -f      # produces galaxyapps-downloader-*.pkg.tar.zst
+# Open the resulting package with the system software installer to install it.
+# It provides the commands `galaxyapps` and `gad`.
+
+pkgname=galaxyapps-downloader
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Friendly command-line downloader for Samsung Galaxy Store APKs (galaxyapps, gad)'
+arch=('any')
+url='https://github.com/minervarr/src-galaxy-apps-downloader'
+license=('AGPL3')
+depends=('python')
+optdepends=('python-rich: nicer tables and progress bars')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+
+_src="$(realpath "$startdir/../..")"
+
+build() {
+  cd "$_src"
+  python -m build --wheel --no-isolation --outdir "$srcdir/dist"
+}
+
+# Tests live in the sibling repository test-galaxy-apps-downloader (run them with ctest there).
+
+package() {
+  python -m installer --destdir="$pkgdir" --prefix=/usr "$srcdir"/dist/*.whl
+}
