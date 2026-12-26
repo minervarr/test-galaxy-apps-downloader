@@ -12,7 +12,7 @@ pkgver=1.0.0
 pkgrel=1
 pkgdesc='Friendly command-line downloader for Samsung Galaxy Store APKs (galaxyapps, gad)'
 arch=('any')
-url='https://github.com/minervarr/src-galaxy-apps-downloader'
+url='https://github.com/minervarr/src_GalaxyAppsDownloader'
 license=('AGPL3')
 depends=('python')
 optdepends=('python-rich: nicer tables and progress bars')
@@ -25,7 +25,7 @@ build() {
   python -m build --wheel --no-isolation --outdir "$srcdir/dist"
 }
 
-# Tests live in the sibling repository test-galaxy-apps-downloader (run them with ctest there).
+# Tests live in the sibling repository test_GalaxyAppsDownloader (run them with ctest there).
 
 package() {
   python -m installer --destdir="$pkgdir" --prefix=/usr "$srcdir"/dist/*.whl
