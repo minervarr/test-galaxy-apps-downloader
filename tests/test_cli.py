@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from galaxyapps.api import ApkInfo
-from galaxyapps.cli import build_parser, main
+from galaxyapps_cli.cli import build_parser, main
 from galaxyapps.download import DownloadResult
 
 
@@ -89,7 +89,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not both", err)
 
-    @mock.patch("galaxyapps.cli.scan_apk_variants")
+    @mock.patch("galaxyapps_cli.cli.scan_apk_variants")
     def test_info_all_versions_json(self, scan):
         scan.return_value = [
             (33, self._apk("100")),
@@ -103,8 +103,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual([entry["sdk"] for entry in data], [33, 34])
         self.assertEqual([entry["version_code"] for entry in data], ["100", "200"])
 
-    @mock.patch("galaxyapps.cli._download_one")
-    @mock.patch("galaxyapps.cli.scan_apk_variants")
+    @mock.patch("galaxyapps_cli.cli._download_one")
+    @mock.patch("galaxyapps_cli.cli.scan_apk_variants")
     def test_download_all_versions_records_each_sdk(self, scan, download_one):
         scan.return_value = [
             (33, self._apk("100")),

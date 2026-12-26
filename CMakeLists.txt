@@ -1,5 +1,5 @@
 # test_GalaxyAppsDownloader: tests of GalaxyAppsDownloader (Python package `galaxyapps`, unittest).
-# The program lives in a SIBLING repository (src_GalaxyAppsDownloader); the documentation in doc_GalaxyAppsDownloader.
+# The reusable core (package galaxyapps) lives in a SIBLING repository (src_GalaxyAppsDownloader); the developer CLI (galaxyapps_cli) is in cli/ here; the documentation in doc_GalaxyAppsDownloader.
 # Nothing is nested; override the paths with the cache variables below.
 #
 #   cmake -S test_GalaxyAppsDownloader -B build && ctest --test-dir build --output-on-failure
@@ -12,7 +12,7 @@ set(GAD_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_GalaxyAppsDownloader" CACHE 
     "Path of the GalaxyAppsDownloader documentation repository (doc_GalaxyAppsDownloader)")
 get_filename_component(GAD_SRC_DIR "${GAD_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(GAD_DOC_DIR "${GAD_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${GAD_SRC_DIR}/pyproject.toml" OR NOT EXISTS "${GAD_SRC_DIR}/galaxyapps/__init__.py")
+if(NOT EXISTS "${GAD_SRC_DIR}/galaxyapps/__init__.py")
   message(FATAL_ERROR
     "test_GalaxyAppsDownloader: the program (src_GalaxyAppsDownloader) was not found at '${GAD_SRC_DIR}'.\n"
     "Clone/place src_GalaxyAppsDownloader next to test_GalaxyAppsDownloader, or pass -DGAD_SRC_DIR=/path/to/src_GalaxyAppsDownloader.")
@@ -30,5 +30,5 @@ find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 add_test(NAME galaxyapps_unittest
          COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/tests -t ${CMAKE_CURRENT_SOURCE_DIR}/tests -v)
 set_tests_properties(galaxyapps_unittest PROPERTIES
-    ENVIRONMENT "PYTHONPATH=${GAD_SRC_DIR};PYTHONDONTWRITEBYTECODE=1"
+    ENVIRONMENT "PYTHONPATH=${GAD_SRC_DIR}\:${CMAKE_CURRENT_SOURCE_DIR}/cli;PYTHONDONTWRITEBYTECODE=1"
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

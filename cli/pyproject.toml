@@ -1,0 +1,48 @@
+# Packaging of the developer CLI (test_). PKGBUILD stages ../../src_GalaxyAppsDownloader/galaxyapps next to galaxyapps_cli before building.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "galaxyapps-downloader"
+version = "1.0.0"
+description = "A friendly desktop CLI for downloading APKs from Samsung Galaxy Store servers."
+requires-python = ">=3.9"
+authors = [{ name = "GalaxyAppsDownloader contributors" }]
+keywords = ["samsung", "galaxy", "apk", "cli", "downloader"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+rich = ["rich>=13.7"]
+dev = ["rich>=13.7"]
+
+[project.scripts]
+galaxyapps = "galaxyapps_cli.cli:main"
+gad = "galaxyapps_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["galaxyapps", "galaxyapps_cli"]
+
+[tool.uv]
+default-groups = []
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+ignore = [
+    "E501",   # line length is handled by the formatter
+    "UP006",  # typing.List is fine on Python 3.9
+    "UP035",  # keep typing imports for 3.9 compatibility
+    "UP045",  # Optional[...] is clearer for 3.9
+]
+

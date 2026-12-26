@@ -18,10 +18,15 @@ depends=('python')
 optdepends=('python-rich: nicer tables and progress bars')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 
-_src="$(realpath "$startdir/../..")"
+_test="$(realpath "$startdir/../..")"
+_core="$(realpath "$startdir/../../../src_GalaxyAppsDownloader")"
 
 build() {
-  cd "$_src"
+  # Stage the CLI (test_) together with the core (src_) so the wheel contains both packages.
+  rm -rf "$srcdir/stage" && mkdir -p "$srcdir/stage"
+  cp -r "$_test"/cli/. "$srcdir/stage/"
+  cp -r "$_core/galaxyapps" "$srcdir/stage/"
+  cd "$srcdir/stage"
   python -m build --wheel --no-isolation --outdir "$srcdir/dist"
 }
 

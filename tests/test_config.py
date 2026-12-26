@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from galaxyapps.config import Config, config_dir, config_file, default_config
+from galaxyapps_cli.config import Config, config_dir, config_file, default_config
 
 
 class ConfigTests(unittest.TestCase):
